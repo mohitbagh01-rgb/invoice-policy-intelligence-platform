@@ -1,0 +1,1 @@
+Preparing the whole plan for this project and it's planning is still going on 
