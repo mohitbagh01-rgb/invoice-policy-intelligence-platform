@@ -1,1 +1,1 @@
-Preparing the whole plan for this project and it's planning is still going on 
+Today i study why policy are important and what it content and why we have to check invoice against policy
