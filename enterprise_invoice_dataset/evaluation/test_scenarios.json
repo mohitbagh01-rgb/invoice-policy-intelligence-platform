@@ -1,0 +1,406 @@
+{
+  "evaluation_notice": "Expected outcomes are designed for benchmark tests; verify mappings against policy rule catalogue before implementation.",
+  "test_scenarios": [
+    {
+      "test_case_id": "TC-001",
+      "input_invoice_id": "INV-001",
+      "relevant_vendor_id": "VND-001",
+      "relevant_policy_rule_id": "VEN-001",
+      "expected_outcome": "PASS",
+      "expected_compliance_status": "COMPLIANT",
+      "expected_findings": [],
+      "human_review_required": false,
+      "test_dimension": "positive"
+    },
+    {
+      "test_case_id": "TC-002",
+      "input_invoice_id": "INV-002",
+      "relevant_vendor_id": "VND-002",
+      "relevant_policy_rule_id": "AP-004",
+      "expected_outcome": "PASS",
+      "expected_compliance_status": "COMPLIANT",
+      "expected_findings": [],
+      "human_review_required": false,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-003",
+      "input_invoice_id": "INV-003",
+      "relevant_vendor_id": "VND-005",
+      "relevant_policy_rule_id": "AP-005",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "new_pending_vendor"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-004",
+      "input_invoice_id": "INV-004",
+      "relevant_vendor_id": "VND-007",
+      "relevant_policy_rule_id": "AP-006",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "inactive_vendor"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-005",
+      "input_invoice_id": "INV-005",
+      "relevant_vendor_id": "VND-001",
+      "relevant_policy_rule_id": "APR-002",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "duplicate_copy"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-006",
+      "input_invoice_id": "INV-006",
+      "relevant_vendor_id": "VND-006",
+      "relevant_policy_rule_id": "APR-004",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "gstin_mismatch"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-007",
+      "input_invoice_id": "INV-007",
+      "relevant_vendor_id": "VND-008",
+      "relevant_policy_rule_id": "PO-004",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "missing_invoice_number"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-008",
+      "input_invoice_id": "INV-008",
+      "relevant_vendor_id": "VND-009",
+      "relevant_policy_rule_id": "PO-005",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "tax_arithmetic_error"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-009",
+      "input_invoice_id": "INV-009",
+      "relevant_vendor_id": "VND-010",
+      "relevant_policy_rule_id": "PAY-003",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "po_price_mismatch"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-010",
+      "input_invoice_id": "INV-010",
+      "relevant_vendor_id": "VND-011",
+      "relevant_policy_rule_id": "PAY-004",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "missing_approval"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-011",
+      "input_invoice_id": "INV-011",
+      "relevant_vendor_id": "VND-012",
+      "relevant_policy_rule_id": "VEN-001",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "grn_quantity_mismatch"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-012",
+      "input_invoice_id": "INV-012",
+      "relevant_vendor_id": "VND-013",
+      "relevant_policy_rule_id": "AP-004",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "non_po_expense"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-013",
+      "input_invoice_id": "INV-013",
+      "relevant_vendor_id": "VND-014",
+      "relevant_policy_rule_id": "AP-005",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "credit_note"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-014",
+      "input_invoice_id": "INV-014",
+      "relevant_vendor_id": "VND-015",
+      "relevant_policy_rule_id": "AP-006",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "partial_delivery"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-015",
+      "input_invoice_id": "INV-015",
+      "relevant_vendor_id": "VND-016",
+      "relevant_policy_rule_id": "APR-002",
+      "expected_outcome": "HOLD_OR_REVIEW",
+      "expected_compliance_status": "NON_COMPLIANT_OR_REVIEW",
+      "expected_findings": [
+        "payment_terms_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "negative"
+    },
+    {
+      "test_case_id": "TC-016",
+      "input_invoice_id": "INV-001",
+      "relevant_vendor_id": "VND-001",
+      "relevant_policy_rule_id": "APR-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-017",
+      "input_invoice_id": "INV-002",
+      "relevant_vendor_id": "VND-002",
+      "relevant_policy_rule_id": "PO-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-018",
+      "input_invoice_id": "INV-003",
+      "relevant_vendor_id": "VND-005",
+      "relevant_policy_rule_id": "PO-005",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-019",
+      "input_invoice_id": "INV-004",
+      "relevant_vendor_id": "VND-007",
+      "relevant_policy_rule_id": "PAY-003",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-020",
+      "input_invoice_id": "INV-005",
+      "relevant_vendor_id": "VND-001",
+      "relevant_policy_rule_id": "PAY-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-021",
+      "input_invoice_id": "INV-006",
+      "relevant_vendor_id": "VND-006",
+      "relevant_policy_rule_id": "VEN-001",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-022",
+      "input_invoice_id": "INV-007",
+      "relevant_vendor_id": "VND-008",
+      "relevant_policy_rule_id": "AP-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-023",
+      "input_invoice_id": "INV-008",
+      "relevant_vendor_id": "VND-009",
+      "relevant_policy_rule_id": "AP-005",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-024",
+      "input_invoice_id": "INV-009",
+      "relevant_vendor_id": "VND-010",
+      "relevant_policy_rule_id": "AP-006",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-025",
+      "input_invoice_id": "INV-010",
+      "relevant_vendor_id": "VND-011",
+      "relevant_policy_rule_id": "APR-002",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-026",
+      "input_invoice_id": "INV-011",
+      "relevant_vendor_id": "VND-012",
+      "relevant_policy_rule_id": "APR-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-027",
+      "input_invoice_id": "INV-012",
+      "relevant_vendor_id": "VND-013",
+      "relevant_policy_rule_id": "PO-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-028",
+      "input_invoice_id": "INV-013",
+      "relevant_vendor_id": "VND-014",
+      "relevant_policy_rule_id": "PO-005",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-029",
+      "input_invoice_id": "INV-014",
+      "relevant_vendor_id": "VND-015",
+      "relevant_policy_rule_id": "PAY-003",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "missing_supporting_evidence"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    },
+    {
+      "test_case_id": "TC-030",
+      "input_invoice_id": "INV-015",
+      "relevant_vendor_id": "VND-016",
+      "relevant_policy_rule_id": "PAY-004",
+      "expected_outcome": "HUMAN_REVIEW",
+      "expected_compliance_status": "AMBIGUOUS",
+      "expected_findings": [
+        "low_confidence_extraction",
+        "cross_document_conflict"
+      ],
+      "human_review_required": true,
+      "test_dimension": "edge_or_ambiguous"
+    }
+  ]
+}

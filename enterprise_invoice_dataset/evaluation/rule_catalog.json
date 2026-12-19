@@ -1,0 +1,291 @@
+{
+  "notice": "Rule catalogue is a proposed machine-readable interpretation of fictional policies plus cited statutory reference points. Validate before production.",
+  "rules": [
+    {
+      "rule_id": "VEN-001",
+      "rule_category": "Vendor eligibility",
+      "rule_description": "Vendor must be Active, onboarding Approved, bank Verified and category authorized before payment.",
+      "applicable_conditions": "payment_requested=true",
+      "required_evidence": "vendor master + bank verification evidence",
+      "expected_system_behavior": "BLOCK_PAYMENT",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PROC \u00a76; PAY \u00a74"
+    },
+    {
+      "rule_id": "VEN-002",
+      "rule_category": "Vendor identity",
+      "rule_description": "GSTIN/PAN identity fields must be checked against an authoritative source before activation.",
+      "applicable_conditions": "vendor_activation=true",
+      "required_evidence": "verification result, timestamp, verifier",
+      "expected_system_behavior": "REQUIRE_VERIFICATION",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PROC \u00a74"
+    },
+    {
+      "rule_id": "VEN-003",
+      "rule_category": "Bank change",
+      "rule_description": "Bank-detail changes require independent callback, evidence and maker-checker approval.",
+      "applicable_conditions": "bank_details_changed=true",
+      "required_evidence": "callback log, bank proof, maker-checker approvals",
+      "expected_system_behavior": "HOLD_PAYMENT",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PROC \u00a77; PAY \u00a74"
+    },
+    {
+      "rule_id": "AP-001",
+      "rule_category": "Invoice completeness",
+      "rule_description": "Capture supplier/recipient identifiers, invoice number/date, description, HSN/SAC, quantity/UQC where applicable, values and tax fields as applicable.",
+      "applicable_conditions": "tax_invoice=true",
+      "required_evidence": "invoice image/text and extraction provenance",
+      "expected_system_behavior": "FLAG_MISSING_FIELDS",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a73; CGST Rules Rule 46"
+    },
+    {
+      "rule_id": "AP-002",
+      "rule_category": "Tax validation",
+      "rule_description": "Tax type and place-of-supply treatment must be reviewed where state/inter-state facts conflict or are unclear.",
+      "applicable_conditions": "tax_jurisdiction_ambiguous=true",
+      "required_evidence": "supplier/recipient locations, place of supply, tax lines",
+      "expected_system_behavior": "ROUTE_TO_TAX",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a74"
+    },
+    {
+      "rule_id": "AP-003",
+      "rule_category": "Arithmetic",
+      "rule_description": "Recompute line extensions, taxable values, tax and invoice total using decimal arithmetic.",
+      "applicable_conditions": "invoice_received=true",
+      "required_evidence": "line values and tax calculation",
+      "expected_system_behavior": "FLAG_ARITHMETIC_VARIANCE",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a76"
+    },
+    {
+      "rule_id": "AP-004",
+      "rule_category": "Invoice number",
+      "rule_description": "A tax invoice missing its invoice number is not eligible for straight-through processing.",
+      "applicable_conditions": "invoice_number_missing=true",
+      "required_evidence": "invoice PDF and extracted fields",
+      "expected_system_behavior": "HOLD_AND_REQUEST_CORRECTION",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a73"
+    },
+    {
+      "rule_id": "AP-005",
+      "rule_category": "Duplicate",
+      "rule_description": "Exact vendor + normalized invoice number + financial year match creates a duplicate hard-review candidate.",
+      "applicable_conditions": "same_vendor_invoice_key=true",
+      "required_evidence": "prior invoice register and document hash",
+      "expected_system_behavior": "HOLD_DUPLICATE_CANDIDATE",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a75"
+    },
+    {
+      "rule_id": "AP-006",
+      "rule_category": "Evidence",
+      "rule_description": "Missing supporting evidence is recorded as Missing/Pending and must not be labelled Rejected without a rejection decision.",
+      "applicable_conditions": "required_evidence_absent=true",
+      "required_evidence": "evidence checklist and workflow history",
+      "expected_system_behavior": "PENDING_EVIDENCE",
+      "severity": "Medium",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a78; APR \u00a75"
+    },
+    {
+      "rule_id": "APR-001",
+      "rule_category": "Approval basis",
+      "rule_description": "Amount bands use invoice commitment inclusive of taxes and ancillary charges.",
+      "applicable_conditions": "invoice_total_available=true",
+      "required_evidence": "validated invoice total",
+      "expected_system_behavior": "CALCULATE_APPROVAL_ROUTE",
+      "severity": "High",
+      "human_review_required": false,
+      "source_policy_section": "APR \u00a71"
+    },
+    {
+      "rule_id": "APR-002",
+      "rule_category": "Approval matrix",
+      "rule_description": "Up to \u20b950,000 Department Manager; \u20b950,001\u2013\u20b92,50,000 Department Head + Finance Manager; \u20b92,50,001\u2013\u20b910,00,000 Department Head + Finance Controller; \u20b910,00,001\u2013\u20b950,00,000 BU Head + Finance Controller + Procurement Head; above \u20b950,00,000 CFO + BU Head + Procurement Head.",
+      "applicable_conditions": "invoice_total>0",
+      "required_evidence": "invoice total and current delegation matrix",
+      "expected_system_behavior": "REQUIRE_ALL_APPROVERS",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "APR \u00a72"
+    },
+    {
+      "rule_id": "APR-003",
+      "rule_category": "Non-PO approval",
+      "rule_description": "Non-PO invoices require Department Head and Finance Controller plus normal amount-based approvals.",
+      "applicable_conditions": "po_number_missing=true",
+      "required_evidence": "non-PO justification and receipt evidence",
+      "expected_system_behavior": "ADD_APPROVAL_GATES",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "APR \u00a73; PO \u00a77"
+    },
+    {
+      "rule_id": "APR-004",
+      "rule_category": "Approval evidence",
+      "rule_description": "Every mandatory approver must have an evidenced approval; pending, missing and rejected are distinct states.",
+      "applicable_conditions": "approval_required=true",
+      "required_evidence": "approval log with actor, status, timestamp and source",
+      "expected_system_behavior": "HOLD_UNTIL_RESOLVED",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "APR \u00a74-6"
+    },
+    {
+      "rule_id": "APR-005",
+      "rule_category": "Conflict",
+      "rule_description": "A conflicted requester/vendor owner cannot approve the transaction; valid alternate delegation is required.",
+      "applicable_conditions": "conflict_flag=true",
+      "required_evidence": "conflict disclosure and delegation record",
+      "expected_system_behavior": "ROUTE_TO_UNCONFLICTED_APPROVER",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "APR \u00a74"
+    },
+    {
+      "rule_id": "PO-001",
+      "rule_category": "PO validity",
+      "rule_description": "Invoice PO reference must resolve to an approved PO for the same vendor and applicable site/category.",
+      "applicable_conditions": "po_number_present=true",
+      "required_evidence": "approved PO",
+      "expected_system_behavior": "FLAG_PO_REFERENCE_MISMATCH",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a72"
+    },
+    {
+      "rule_id": "PO-002",
+      "rule_category": "Receipt evidence",
+      "rule_description": "Goods invoices require GRN; service invoices require service entry or milestone acceptance, subject to approved exception.",
+      "applicable_conditions": "goods_or_service_invoice=true",
+      "required_evidence": "GRN or service entry",
+      "expected_system_behavior": "HOLD_MISSING_RECEIPT",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a73"
+    },
+    {
+      "rule_id": "PO-003",
+      "rule_category": "Quantity match",
+      "rule_description": "Invoice quantity must not exceed accepted receipt quantity except documented allowed tolerance.",
+      "applicable_conditions": "invoice_qty>accepted_qty",
+      "required_evidence": "invoice lines + GRN/service entry",
+      "expected_system_behavior": "HOLD_QUANTITY_VARIANCE",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a74-5"
+    },
+    {
+      "rule_id": "PO-004",
+      "rule_category": "Three-way match",
+      "rule_description": "Compare vendor, item, quantity, unit price, tax and totals across invoice, PO and GRN/service entry.",
+      "applicable_conditions": "po_invoice=true",
+      "required_evidence": "invoice, PO, GRN/service entry",
+      "expected_system_behavior": "REQUIRE_MATCH_OR_EXCEPTION",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a74"
+    },
+    {
+      "rule_id": "PO-005",
+      "rule_category": "Price tolerance",
+      "rule_description": "Price variance is permitted only within lower of 1% or \u20b9500 per line and only if no contract price cap is breached.",
+      "applicable_conditions": "price_variance>0",
+      "required_evidence": "PO line price, invoice price, contract cap",
+      "expected_system_behavior": "FLAG_TOLERANCE_OR_HOLD",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a75"
+    },
+    {
+      "rule_id": "PO-006",
+      "rule_category": "Partial delivery",
+      "rule_description": "Pay only for accepted quantity supported by receipt evidence; retain remaining PO balance open.",
+      "applicable_conditions": "partial_delivery=true",
+      "required_evidence": "GRN accepted quantity and invoice quantity",
+      "expected_system_behavior": "LIMIT_TO_ACCEPTED_QTY",
+      "severity": "High",
+      "human_review_required": true,
+      "source_policy_section": "PO \u00a76"
+    },
+    {
+      "rule_id": "PAY-001",
+      "rule_category": "Payment terms",
+      "rule_description": "Use contract/PO terms; fictional default Net 30 applies only when no term exists, measured from later of valid invoice receipt and acceptance.",
+      "applicable_conditions": "terms_missing=true",
+      "required_evidence": "contract/PO, receipt and invoice timestamps",
+      "expected_system_behavior": "CALCULATE_DUE_DATE",
+      "severity": "Medium",
+      "human_review_required": true,
+      "source_policy_section": "PAY \u00a72"
+    },
+    {
+      "rule_id": "PAY-002",
+      "rule_category": "Payment holds",
+      "rule_description": "Any unresolved vendor, duplicate, mismatch, approval, tax, dispute or fraud hold blocks payment release.",
+      "applicable_conditions": "active_hold=true",
+      "required_evidence": "hold record and clearance evidence",
+      "expected_system_behavior": "BLOCK_PAYMENT",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PAY \u00a75"
+    },
+    {
+      "rule_id": "PAY-003",
+      "rule_category": "Release gate",
+      "rule_description": "Release requires active vendor, verified bank, clear duplicate screening, resolved validation, matching and approvals, and no hold.",
+      "applicable_conditions": "payment_batch_ready=true",
+      "required_evidence": "all upstream validation outputs",
+      "expected_system_behavior": "ALLOW_OR_BLOCK_RELEASE",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "AP \u00a710; PAY \u00a73"
+    },
+    {
+      "rule_id": "PAY-004",
+      "rule_category": "Bank verification",
+      "rule_description": "Changed bank details remain blocked until independent callback, evidence and Finance Controller approval are logged.",
+      "applicable_conditions": "bank_status=Changed_Pending_Verification",
+      "required_evidence": "bank-change audit record",
+      "expected_system_behavior": "BLOCK_PAYMENT",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PAY \u00a74"
+    },
+    {
+      "rule_id": "PAY-005",
+      "rule_category": "Segregation",
+      "rule_description": "Same person must not create vendor bank data, approve invoice, prepare payment and reconcile the same transaction.",
+      "applicable_conditions": "same_actor_multiple_duties=true",
+      "required_evidence": "user/action audit log",
+      "expected_system_behavior": "FLAG_SOD_BREACH",
+      "severity": "Critical",
+      "human_review_required": true,
+      "source_policy_section": "PAY \u00a78"
+    },
+    {
+      "rule_id": "PAY-006",
+      "rule_category": "Reconciliation",
+      "rule_description": "Payment must be linked to bank statement, batch, vendor and invoice; unmatched items require investigation.",
+      "applicable_conditions": "bank_statement_received=true",
+      "required_evidence": "bank statement and payment batch",
+      "expected_system_behavior": "CREATE_RECONCILIATION_EXCEPTION",
+      "severity": "Medium",
+      "human_review_required": true,
+      "source_policy_section": "PAY \u00a77"
+    }
+  ]
+}

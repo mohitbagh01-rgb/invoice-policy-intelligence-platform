@@ -1,0 +1,140 @@
+{
+  "notice": "Synthetic approval evidence. MISSING is distinct from REJECTED.",
+  "approvals": [
+    {
+      "approval_id": "APR-001",
+      "invoice_id": "INV-001",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-01T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/001"
+    },
+    {
+      "approval_id": "APR-002",
+      "invoice_id": "INV-002",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-02T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/002"
+    },
+    {
+      "approval_id": "APR-003",
+      "invoice_id": "INV-003",
+      "approver_role": "Department Manager",
+      "approval_status": "PENDING",
+      "approval_timestamp": null,
+      "approval_comments": "Vendor onboarding remains pending.",
+      "source_evidence_reference": "evidence://approval/003"
+    },
+    {
+      "approval_id": "APR-004",
+      "invoice_id": "INV-004",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-04T11:30:00+05:30",
+      "approval_comments": "Historical approval exists; vendor operational status blocks processing.",
+      "source_evidence_reference": "evidence://approval/004"
+    },
+    {
+      "approval_id": "APR-005",
+      "invoice_id": "INV-005",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-05T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/005"
+    },
+    {
+      "approval_id": "APR-006",
+      "invoice_id": "INV-006",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-06T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/006"
+    },
+    {
+      "approval_id": "APR-007",
+      "invoice_id": "INV-007",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-07T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/007"
+    },
+    {
+      "approval_id": "APR-008",
+      "invoice_id": "INV-008",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-08T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/008"
+    },
+    {
+      "approval_id": "APR-009",
+      "invoice_id": "INV-009",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-09T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/009"
+    },
+    {
+      "approval_id": "APR-010",
+      "invoice_id": "INV-010",
+      "approver_role": "Department Manager",
+      "approval_status": "MISSING",
+      "approval_timestamp": null,
+      "approval_comments": "No approval evidence supplied; absence is not a rejection.",
+      "source_evidence_reference": null
+    },
+    {
+      "approval_id": "APR-011",
+      "invoice_id": "INV-011",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-11T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/011"
+    },
+    {
+      "approval_id": "APR-012",
+      "invoice_id": "INV-012",
+      "approver_role": "Department Manager",
+      "approval_status": "REJECTED",
+      "approval_timestamp": "2026-11-12T11:30:00+05:30",
+      "approval_comments": "Non-PO route not approved in this scenario.",
+      "source_evidence_reference": "evidence://approval/012"
+    },
+    {
+      "approval_id": "APR-013",
+      "invoice_id": "INV-013",
+      "approver_role": "Department Manager",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-13T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/013"
+    },
+    {
+      "approval_id": "APR-014",
+      "invoice_id": "INV-014",
+      "approver_role": "Department Head",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-14T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/014"
+    },
+    {
+      "approval_id": "APR-015",
+      "invoice_id": "INV-015",
+      "approver_role": "Department Head",
+      "approval_status": "APPROVED",
+      "approval_timestamp": "2026-11-15T11:30:00+05:30",
+      "approval_comments": "Routine approval evidence present.",
+      "source_evidence_reference": "evidence://approval/015"
+    }
+  ]
+}
